@@ -12,7 +12,6 @@ import io.github.miklires.mcolor.storage.ColorStorage;
 import io.github.miklires.mcolor.util.PluginScheduler;
 import io.github.miklires.mcolor.update.UpdateChecker;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
-import org.bstats.bukkit.Metrics;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -45,7 +44,6 @@ public final class MColorPlugin extends JavaPlugin {
         gui = new ColorMenu(this);
         getServer().getPluginManager().registerEvents(gui, this);
         registerCommands();
-        if (getConfig().getBoolean("metrics.enabled", true)) new Metrics(this, getConfig().getInt("metrics.bstats-id", 33355));
         scheduler.async(this::initialize);
         getLogger().info("mColor " + getPluginMeta().getVersion() + " is starting");
     }

@@ -40,10 +40,6 @@ sync:
   server-id: server-1
   poll-seconds: 5
 
-metrics:
-  enabled: true
-  bstats-id: 33355
-
 updates:
   enabled: true
   project: mcolor

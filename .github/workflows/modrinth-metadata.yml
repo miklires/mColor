@@ -44,17 +44,6 @@ jobs:
             --header "Content-Type: application/json" \
             --data-binary @modrinth-project.json \
             "https://api.modrinth.com/v2/project/$MODRINTH_PROJECT_ID"
-      - name: Update telemetry disclosure
-        env:
-          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
-          MODRINTH_PROJECT_ID: ${{ secrets.MODRINTH_PROJECT_ID }}
-        run: |
-          jq -n '{set: [{type: "telemetry", consent: "opt_out", data_collected: ["https://bstats.org/docs/server-owners"]}], remove: []}' \
-            | curl --fail-with-body --request PATCH \
-              --header "Authorization: $MODRINTH_TOKEN" \
-              --header "Content-Type: application/json" \
-              --data-binary @- \
-              "https://api.modrinth.com/v3/project/$MODRINTH_PROJECT_ID/disclosures"
       - name: Normalize version metadata
         if: ${{ inputs.version-id != '' }}
         env:

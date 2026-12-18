@@ -14,7 +14,6 @@
   </p>
 
   <p>
-    <a href="https://bstats.org/plugin/bukkit/mColor/33355"><img alt="bStats" src="https://img.shields.io/badge/bStats-33355-2F9BE6?style=for-the-badge"></a>
     <a href="https://github.com/miklires/mColor/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/miklires/mColor?style=for-the-badge"></a>
     <img alt="Java 25" src="https://img.shields.io/badge/Java-25-5382A1?style=for-the-badge">
   </p>
@@ -34,7 +33,7 @@ mColor applies colors directly through Adventure, so PlaceholderAPI is optional.
 - Optimistic in-memory updates with serialized SQL writes and revision-aware rollback.
 - H2 by default, plus SQLite, MySQL, MariaDB and PostgreSQL with automatic schema upgrades.
 - Optional shared-database polling for server networks.
-- English and Russian messages, Java Services API, PlaceholderAPI, bStats and granular permissions.
+- English and Russian messages, Java Services API, PlaceholderAPI, and granular permissions.
 
 ## Quick start
 
@@ -108,9 +107,9 @@ The schema records active profiles, expiry, privacy, bounded history and cross-s
 
 For a network, choose MySQL, MariaDB or PostgreSQL on every backend, use the same database, assign a unique `sync.server-id`, and enable `sync.enabled`. Old invalidation rows are cleaned automatically.
 
-## Telemetry
+## Privacy
 
-mColor uses anonymous [bStats metrics](https://bstats.org/plugin/bukkit/mColor/33355) when `metrics.enabled` is `true`. No UUIDs, names, colors, history, privacy settings or database credentials are collected. Disable metrics in the plugin configuration or the global bStats configuration.
+The plugin does not send usage telemetry to external services. The optional update check reads public Modrinth release metadata. It does not send server statistics or install updates. To turn it off, set `updates.enabled: false`.
 
 ## Build
 

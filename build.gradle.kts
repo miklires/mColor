@@ -27,8 +27,6 @@ dependencies {
     compileOnly("com.mysql:mysql-connector-j:9.1.0")
     compileOnly("org.mariadb.jdbc:mariadb-java-client:3.5.1")
     compileOnly("org.postgresql:postgresql:42.7.12")
-    implementation("org.bstats:bstats-bukkit:3.1.0")
-
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("io.papermc.paper:paper-api:26.3.build.169-beta")
@@ -42,7 +40,6 @@ tasks {
         archiveClassifier.set("")
         archiveFileName.set("mColor-$pluginVersion.jar")
         mergeServiceFiles()
-        relocate("org.bstats", "io.github.miklires.mcolor.libs.bstats")
         exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
     }
     build { dependsOn(shadowJar) }
